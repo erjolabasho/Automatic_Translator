@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>Automatic Translator</title></head>
+  <body>
+    <input id="src" placeholder="Shkruaj tekstin..." style="width: 260px;" />
+    <button id="btn">Përkthe</button>
+    <pre id="out"></pre>
+    <script>
+      document.getElementById('btn').onclick = async () => {
+        const t = document.getElementById('src').value;
+        const resp = await fetch("http://localhost:8000/translate", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({ text: t })
+        });
+        const data = await resp.json();
+        document.getElementById('out').textContent = data.translation;
+      };
+    </script>
+  </body>
+</html>

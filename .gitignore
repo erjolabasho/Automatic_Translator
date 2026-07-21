@@ -1,0 +1,6 @@
+.venv/
+venv/
+models/
+data/processed/
+data/spm/
+.idea/
